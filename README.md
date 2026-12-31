@@ -1,4 +1,4 @@
-# Aero-Ruby-fx
+# Aero-Ruby-fx (v2.0.0)
 I will admit this is vibe coded, which is why there is no flashy page where I try to sell you this because truth is ai creations can’t be owned or sold and I morally don’t want to do that either, this is meant to be a plug-in for EffectCraft that is heavily inspired by Boris Sapphire in the Wasm format. V2 introduces 10 new plug-ins! All inspired by Boris Sapphire and Boris Color Correction. Can you believe it? The final update/tool of 2026, simply amazing. Wish I could be at the ball drop this year, but I have edits and work to do! Can't wait to see your guys' edits in 2027
 
 ## What's Inside (26 WebAssembly Plug-ins)
