@@ -1,0 +1,24 @@
+name: Build EffectCraft Wasm Pack
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  build-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - run: cargo build --target wasm32-unknown-unknown --release
+      - run: |
+          mkdir -p dist/Aero-Ruby-v2
+          cp target/wasm32-unknown-unknown/release/acc_*.wasm target/wasm32-unknown-unknown/release/r_*.wasm dist/Aero-Ruby-v2/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aero-Ruby-v2.0-Wasm
+          path: dist/Aero-Ruby-v2/
