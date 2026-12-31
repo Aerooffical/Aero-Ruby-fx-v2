@@ -1,26 +1,21 @@
-# Aero Ruby: EffectCraft WebAssembly effect plug-ins.
-#
-# Every effect is its own crate under crates/, named `r-<kebab-name>`, and builds to
-# `r_<snake_name>.wasm`. `package.py` builds the whole workspace for wasm32-unknown-unknown and
-# collects the r_*.wasm files into dist/Aero-Ruby/.
 [workspace]
-resolver = "3"
-members = ["crates/*"]
+members = [
+    "crates/ruby-dsp",
+    "crates/acc_cc_grade",
+    "crates/acc_halation",
+    "crates/acc_film_glow",
+    "crates/acc_lens_glint",
+    "crates/acc_edge_grunge",
+    "crates/r_deep_glow",
+    "crates/r_zoom_blur",
+    "crates/r_shake",
+    "crates/r_vector_blur",
+    "crates/r_chroma_warp",
+]
+resolver = "2"
 
-[workspace.package]
-version = "0.1.0"
-edition = "2024"
-license = "MIT"
-authors = ["Aero"]
-publish = false
-
-[workspace.dependencies]
-aero-ruby-common = { path = "crates/common" }
-
-# Plug-ins run in EffectCraft's sandbox with no imports, so panics must abort (no unwinding
-# machinery) and the binaries are kept small.
 [profile.release]
-opt-level = "s"
+opt-level = 3
 lto = true
-panic = "abort"
 codegen-units = 1
+panic = "abort"
